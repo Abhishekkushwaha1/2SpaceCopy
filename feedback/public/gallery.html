@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestiq - Space Exploration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CELESTIQ</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solar-system/mercury.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="solar-system/mercury.html">Mercury</a></li>
+                            <li><a href="solar-system/venus.html">Venus</a></li>
+                            <li><a href="solar-system/earth.html">Earth</a></li>
+                            <li><a href="solar-system/mars.html">Mars</a></li>
+                            <li><a href="solar-system/jupiter.html">Jupiter</a></li>
+                            <li><a href="solar-system/saturn.html">Saturn</a></li>
+                            <li><a href="solar-system/uranus.html">Uranus</a></li>
+                            <li><a href="solar-system/neptune.html">Neptune</a></li>
+                            <li><a href="solar-system/pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+<!-- Updated NASA API Gallery -->
+<section id="gallery" class="content">
+    <div class="container">
+        <h2>Multimedia Gallery</h2>
+        <p>View stunning images and videos of space.</p>
+        <div id="image-gallery">Loading images...</div>
+    </div>
+</section>
+
+<script>
+    async function fetchNASAImages() {
+    try {
+        const searchQueries = ["galaxy", "mars", "nebula", "jupiter", "black hole", "saturn", "earth", "perseverance", "sun", "pluto", "meteor", "asteroids", "the great red spot", "exoplanets"];
+        const randomQuery = searchQueries[Math.floor(Math.random() * searchQueries.length)];
+
+        const response = await fetch(`https://images-api.nasa.gov/search?q=${randomQuery}&media_type=image`);
+        const data = await response.json();
+        const images = data.collection.items;
+
+        let galleryHTML = "";
+        images.slice(0, 10).forEach(img => {
+            let imageUrl = img.links[0].href;
+            let title = img.data[0].title;
+            let description = img.data[0].description || "No description available.";
+
+            galleryHTML += `
+                <div class="image-card">
+                    <img src="${imageUrl}" alt="${title}">
+                    <h3>${title}</h3>
+                    <p>${description}</p>
+                </div>
+            `;
+        });
+
+        document.getElementById("image-gallery").innerHTML = galleryHTML;
+    } catch (error) {
+        document.getElementById("image-gallery").innerHTML = "<p>Failed to load images. Try again later.</p>";
+        console.error("Error fetching NASA images:", error);
+    }
+}
+
+fetchNASAImages();
+</script>
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+</body>
+</html>

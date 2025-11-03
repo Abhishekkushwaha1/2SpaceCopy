@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestiq - Space Exploration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CELESTIQ</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solar-system/solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="solar-system/mercury.html">Mercury</a></li>
+                            <li><a href="solar-system/venus.html">Venus</a></li>
+                            <li><a href="solar-system/earth.html">Earth</a></li>
+                            <li><a href="solar-system/mars.html">Mars</a></li>
+                            <li><a href="solar-system/jupiter.html">Jupiter</a></li>
+                            <li><a href="solar-system/saturn.html">Saturn</a></li>
+                            <li><a href="solar-system/uranus.html">Uranus</a></li>
+                            <li><a href="solar-system/neptune.html">Neptune</a></li>
+                            <li><a href="solar-system/pluto.html">Pluto</a></li>
+                            <!-- <li><a href="solar-system/exoplanets.html">Exoplanets</a></li> -->
+                        </ul>
+                    </li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="kids.html">Kids Zone</a></li>
+    
+                    <!-- <li><a href="contact.html">Contact Form</a></li> -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h2>DISCOVER THE WONDERS OF SPACE</h2>
+        <p>Explore the universe like never before. Stay updated with the latest news and missions.</p>
+        <img src="astronaut.png" alt="Astronaut" class="astronaut">
+    </div>
+</section>
+
+<!-- Scroll Down Icon -->
+<div class="scroll-down">
+    <img src="scroll-down.png" alt="Scroll Down">
+</div>
+
+<!--  -->
+<h2 class="deep-space-heading">Deep Space Communication</h2>
+<section class="deep-space-section">
+    <div class="deep-space-container">
+        <div class="data-box">
+            <h3>Mars Orbiter Data</h3>
+            <p id="mars-data">Waiting for transmission...</p>
+        </div>
+        <div class="data-box">
+            <h3>Deep Space Probe Data</h3>
+            <p id="deep-space-data">Waiting for transmission...</p>
+        </div>
+    </div>
+</section>
+
+<!--  -->
+<script>
+const LIGHT_SPEED = 299792.458; // km/s
+const EARTH_MARS_AVG_DISTANCE = 225000000; // km
+const MARS_ATMOSPHERIC_LOSS = 0.04;
+const EARTH_TO_PROBE_DISTANCE = 1470000000; // km
+const MARS_VELOCITY = 24; // km/s (Approx. relative velocity of Mars)
+const PROBE_VELOCITY = 15; // km/s (Deep space probe velocity)
+const SIGNAL_FREQUENCY = 8.4e9; // Hz (NASA DSN X-band frequency)
+
+function getMarsOrbiterData() {
+    let distance = EARTH_MARS_AVG_DISTANCE + (Math.sin(Date.now() / 5000000) * 5000000);
+    let signalTime = (distance / LIGHT_SPEED).toFixed(6);
+    let signalStrength = (100 - (distance * MARS_ATMOSPHERIC_LOSS / 10000000)).toFixed(2);
+    let interference = (Math.random() * 10).toFixed(2);
+    let dopplerShift = SIGNAL_FREQUENCY * (LIGHT_SPEED / (LIGHT_SPEED + MARS_VELOCITY));
+    let anomaly = Math.random() < 0.05 ? "⚠ UNKNOWN SIGNAL DETECTED" : "✅ Normal Transmission";
+
+    let dataHTML = `
+        📡 Distance: ${distance.toFixed(2)} km <br>
+        ⏳ Signal Delay: ${signalTime} sec <br>
+        📶 Signal Strength: ${signalStrength} % <br>
+         Interference: ${interference} dB <br>
+         Doppler Shift: ${dopplerShift.toFixed(2)} Hz <br>
+         Status: ${anomaly}
+    `;
+
+    document.getElementById("mars-data").innerHTML = dataHTML;
+}
+
+function deepSpaceProbeData() {
+    let signalTime = (EARTH_TO_PROBE_DISTANCE / LIGHT_SPEED).toFixed(6);
+    let quantumLoss = (Math.random() * 0.0001).toFixed(6);
+    let dopplerShift = SIGNAL_FREQUENCY * (LIGHT_SPEED / (LIGHT_SPEED - PROBE_VELOCITY));
+    let anomaly = Math.random() < 0.03 ? "⚠ BLACK HOLE DISTORTION DETECTED!" : "✅ Normal Deep Space Signal";
+
+    let dataHTML = `
+        📡 Distance: ${EARTH_TO_PROBE_DISTANCE.toFixed(2)} km <br>
+        ⏳ Signal Delay: ${signalTime} sec <br>
+          Quantum Signal Loss: ${quantumLoss} <br>
+          Doppler Shift: ${dopplerShift.toFixed(2)} Hz <br>
+          Status: ${anomaly}
+    `;
+
+    document.getElementById("deep-space-data").innerHTML = dataHTML;
+}
+
+setInterval(getMarsOrbiterData, 5000);
+setInterval(deepSpaceProbeData, 15000);
+
+</script>
+
+<!-- Secret Button -->
+<button id="secretButton" onclick="location.href='ProjectECHO.html'">Galactic Access Terminal</button>
+<script>
+    let typed = '';
+  
+    document.addEventListener('keydown', function(e) {
+      typed += e.key.toLowerCase();
+      if (typed.includes('echo')) {
+        document.getElementById('secretButton').style.display = 'inline-block';
+        typed = '';
+      }
+      if (typed.length > 10) typed = typed.slice(-10);
+    });
+</script> 
+<!--  -->
+
+
+<!--About the Creator Section -->
+<section style="background-color: #0a0a0a; color: white; padding: 40px 20px; text-align: center;">
+    <h2 style="font-size: 2rem; margin-bottom: 20px;">About the Creator</h2>
+    
+    <img src="nasa-badge.png" alt="NASA Certified" style="width: 150px; margin-bottom: 15px;">
+
+    <p style="max-width: 700px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6;">
+        Hi, I'm <strong>Vivek Mishra</strong>, a passionate space enthusiast and web developer from India.
+        I’ve received <strong>professional development from NASA’s Jet Propulsion Laboratory</strong> for teaching space 
+        using the Perseverance Mars Rover mission.  As part of my NASA training, I designed a Mars rover to support educational outreach through the Perseverance mission.
+    </p>
+
+    <p style="max-width: 700px; margin: 20px auto 0; font-size: 1.1rem; line-height: 1.6;">
+        Celestiq is my dream project to educate and inspire the next generation of space explorers. From signal delay simulations 
+        to designing light time delay, every feature is crafted with curiosity, science, and fun in mind.
+    </p>
+
+    <p style="margin-top: 30px; font-size: 1rem; color: #aaa;">"Bringing space to young minds, one line of code at a time." ✨</p>
+</section>
+
+<!--  -->
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+        <div class="feedback-section">
+            <h3>Share Your Cosmic Feedback!</h3>
+            <a href="./form.html" class="feedback-button">BLAST OFF FEEDBACK FORM!</a>
+        </div>
+</footer> 
+ <script src="script.js" defer></script>
+</body>
+</html>

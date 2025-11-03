@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neptune | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+    <!-- Neptune Hero Section -->
+    <section id="neptune-section">
+        <div class="neptune-overlay">
+            <h1>Neptune</h1>
+            <h2>The Ice Giant</h2>
+        </div>
+    </section>
+
+
+    <!-- Neptune Facts Section -->
+    <section class="planet-facts">
+        <div class="container">
+            <h2 class="facts-heading">
+                <a href="neptune-facts.html" target="_self">
+                    Interesting Facts About Neptune <span class="red-arrow">➜</span>
+                </a>
+            </h2>
+        </div>
+</section>
+
+<!-- Neptune Planetry Module -->
+<section id="neptune-right-now-section"></section>
+<!--  -->
+
+<!-- NASA Eyes 3D Live View -->
+<div class="neptune-container">
+        <button class="neptune-btn" onclick="toggleNeptune(this)">
+            Open Neptune in 3D 
+            <iframe id="neptune-iframe" allowfullscreen></iframe>
+        </button>
+    </div>
+<script>
+    function toggleNeptune(btn) {
+    const iframe = btn.querySelector("iframe");
+    // Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const neptuneURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvbmVwdHVuZQ==";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(neptuneURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+</script>
+<script>
+  function loadNeptuneRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let neptuneDistance = 2795000000; // average distance from Sun in miles
+
+  const neptuneSection = document.getElementById('neptune-right-now-section');
+
+  neptuneSection.innerHTML = `
+    <div class="neptune-heading">NEPTUNE RIGHT NOW</div>
+    <div class="neptune-separator"></div>
+    <div class="neptune-data-container">
+      <div class="neptune-data-box">
+        <div class="neptune-data-title">Distance from Sun</div>
+        <div class="neptune-data-value" id="neptune-distance">Loading...</div>
+      </div>
+      <div class="neptune-data-box">
+        <div class="neptune-data-title">One Way Light Time to the Sun</div>
+        <div class="neptune-data-value" id="neptune-light">Loading...</div>
+      </div>
+      <div class="neptune-data-box">
+        <div class="neptune-data-title">Length of Year</div>
+        <div class="neptune-data-value">60,190<span class="neptune-unit">Earth Days</span></div>
+      </div>
+      <div class="neptune-data-box">
+        <div class="neptune-data-title">Planet Type</div>
+        <div class="neptune-data-value"><span class="neptune-unit">Ice Giant</span></div>
+      </div>
+    </div>
+  `;
+
+  function updateNeptuneData() {
+    neptuneDistance += Math.random() * 80 - 40;
+    const kmDistance = neptuneDistance * MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('neptune-distance').innerHTML = `
+      ${Math.floor(neptuneDistance).toLocaleString()} <span class="neptune-unit">MI</span>
+    `;
+    document.getElementById('neptune-light').innerHTML = `
+      ${lightTime} <span class="neptune-unit">mins</span>
+    `;
+  }
+
+  updateNeptuneData();
+  setInterval(updateNeptuneData, 2000);
+}
+
+// Only run if neptune.html
+if (window.location.pathname.includes("neptune.html")) {
+  loadNeptuneRightNow();
+}
+
+</script>
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+</body>
+</html>

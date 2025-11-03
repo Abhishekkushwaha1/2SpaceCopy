@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saturn | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+<!-- Saturn Hero Section -->
+  <section id="saturn-section">
+        <div class="saturn-overlay">
+            <h1>Saturn</h1>
+            <h2>The Gas Giant</h2>
+        </div>
+  </section>
+
+<!-- Saturn Facts Section -->
+<section class="planet-facts">
+      <div class="container">
+          <h2 class="facts-heading">
+              <a href="saturn-facts.html" target="_self">
+                  Interesting Facts About Saturn <span class="red-arrow">➜</span>
+              </a>
+          </h2>
+      </div>
+</section>
+
+<!-- Saturn Planetry Module -->
+<section id="saturn-right-now-section"></section>
+<!--  -->
+
+<!-- NASA Eyes 3D Live View -->
+<div class="saturn-container">
+        <button class="saturn-btn" onclick="toggleSaturn(this)">
+            Open Saturn in 3D 
+            <iframe id="saturn-iframe" allowfullscreen></iframe>
+        </button>
+    </div>
+<script>
+    function toggleSaturn(btn) {
+    const iframe = btn.querySelector("iframe");
+// Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const saturnURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvc2F0dXJu";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(saturnURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+</script>
+
+<script>
+    function loadSaturnRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let saturnDistance = 886700000; // starting distance in miles (approx avg from Sun)
+
+  const saturnSection = document.getElementById('saturn-right-now-section');
+
+  saturnSection.innerHTML = `
+    <div class="saturn-heading">SATURN RIGHT NOW</div>
+    <div class="saturn-separator"></div>
+    <div class="saturn-data-container">
+      <div class="saturn-data-box">
+        <div class="saturn-data-title">Distance from Sun</div>
+        <div class="saturn-data-value" id="saturn-distance">Loading...</div>
+      </div>
+      <div class="saturn-data-box">
+        <div class="saturn-data-title">One Way Light Time to the Sun</div>
+        <div class="saturn-data-value" id="saturn-light">Loading...</div>
+      </div>
+      <div class="saturn-data-box">
+        <div class="saturn-data-title">Length of Year</div>
+        <div class="saturn-data-value">10,759<span class="saturn-unit">Earth Days</span></div>
+      </div>
+      <div class="saturn-data-box">
+        <div class="saturn-data-title">Planet Type</div>
+        <div class="saturn-data-value">Gas Giant</div>
+      </div>
+    </div>
+  `;
+
+  function updateSaturnData() {
+    saturnDistance += Math.random() * 50 - 25; // minor variation
+    const kmDistance = saturnDistance * MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('saturn-distance').innerHTML = `
+      ${Math.floor(saturnDistance).toLocaleString()} <span class="saturn-unit">MI</span>
+    `;
+    document.getElementById('saturn-light').innerHTML = `
+      ${lightTime} <span class="saturn-unit">mins</span>
+    `;
+  }
+
+  updateSaturnData();
+  setInterval(updateSaturnData, 2000);
+}
+
+// Only run on saturn.html
+if (window.location.pathname.includes("saturn.html")) {
+  loadSaturnRightNow();
+}
+
+</script>
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+</body>
+</html>

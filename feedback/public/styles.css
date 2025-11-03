@@ -1,0 +1,2314 @@
+/* Reset some default styles */
+body, h1, h2, p, ul, li, form, input, textarea, button {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 1.6;
+    color: #ffffff;
+    background: #000000;
+    padding-top: 80px; 
+    
+}
+
+/* Header Styles */
+
+header {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgb(0, 0, 0);
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    z-index: 1000;
+}
+
+
+/* Push content down to avoid overlapping */
+body {
+    padding-top: 80px; /* Adjust based on header height */
+}
+
+/* If content still overlaps, add this for safety */
+.hero,
+.container {
+    margin-top: 80px; /* Same height as the header */
+}
+
+
+
+
+header {
+    background: black;
+    color: #ffffff;
+    padding: 1rem 0;
+    border-bottom: 1px solid #333;
+}
+
+header .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    display: flex;
+    flex-wrap: wrap;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    margin-left: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 1rem;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff5722;
+}
+ 
+
+/* Hero Section Styles */
+.hero {
+    background: url('https://images.unsplash.com/photo-1506807474579-e39846b69758?crop=entropy&cs=tinysrgb&fit=max&ixid=MnwzNjEyOXwwfDF8c2VhY2h8MXx8c3BhY2V8ZW58MHx8fHwxNjc5MTgyNzM4&ixlib=rb-4.0.3&q=80&w=4000') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column-reverse;
+    color: #fdfcfc;
+    font-weight: lighter;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px; /* Adds 3D perspective */
+}
+
+@keyframes starsAnimation {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-1000px, -1000px, 0);
+    }
+}
+
+/* Title Styling */
+.hero h2 {
+    display: flex;
+    flex-wrap: wrap;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+/* Description Styling */
+.hero p {
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-top: 1rem;
+    z-index: 1;
+}
+
+
+
+
+
+/* Content Section Styles */
+.content {
+    padding: 4rem 2rem;
+    background-color: #000000;
+}
+
+.container {
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 1rem 1rem;
+    color: #ffffff;
+    
+}
+
+
+/* mission */
+
+/* Import Space-Themed Font */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;700&display=swap');
+
+/* Missions Section */
+#missions {
+    text-align: center;
+    padding: 50px 20px;
+    background: #0b0c10;
+    font-family: 'Montserrat', sans-serif;
+}
+
+#missions h2 {
+    font-size: 36px;
+    color: #66fcf1;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Mission Cards */
+.mission {
+    background: #1f2833;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 15px rgba(102, 252, 241, 0.5);
+    max-width: 600px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.mission:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 25px rgba(102, 252, 241, 0.8);
+}
+
+.mission img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.mission img:hover {
+    transform: scale(1.1);
+}
+
+.mission h3 {
+    font-size: 24px;
+    color: #66fcf1;
+    margin-bottom: 10px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.mission p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #c5c6c7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mission {
+        max-width: 90%;
+    }
+
+    #missions h2 {
+        font-size: 28px;
+    }
+}
+
+
+
+
+/* ====== FOOTER ====== */
+footer {
+    background: #101010;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #333;
+}
+
+
+/* Solar System Section */
+
+.solar-system {
+    text-align: center;
+    padding-top: 120px; /* Adjust if needed */
+    scroll-margin-top: 100px; /* Prevent jumping effect */
+}
+
+.planet-container {
+    display: flex;
+    flex-wrap: nowrap; /* Ensures they stay in one row */
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto; /* Enables horizontal scrolling if needed */
+    padding: 25px;
+}
+
+.planet {
+    display: inline-table;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    width: 160px;
+    transition: 0.3s;
+    flex-shrink: 0; /* Prevents items from shrinking */
+}
+
+.planet img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.planet h3 {
+    font-size: 16px;
+    margin-top: 10px;
+    color: #fff;
+}
+
+.planet:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+
+.solar-container {
+    text-align: center;
+    padding: 30px 20px;
+    background: url('solar-system-bg.jpg') center/cover no-repeat;
+    background: radial-gradient(circle, #020024 0%, #090979 40%, #000000 100%);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.solar-container h2 {
+    font-size: 40px;
+    margin-top: 80px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.solar-container p {
+    font-size: 18px;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+/* NASA Eyes Embed Container */
+.solar-embed iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+    display: none; /* Hide iframe initially */
+}
+
+.solar-embed.loading::before {
+    content: "Loading 3D Simulation...";
+    display: block;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+}
+
+
+
+.solar-container {
+    text-align: center;
+    padding: 5px;
+}
+
+#loadSolarSystem {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+#loadSolarSystem:hover {
+    background-color: #0056b3;
+}
+
+.solar-embed {
+    margin-top: 20px;
+}
+
+.solar-embed iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+    display: none;
+}
+
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .solar-container h2 {
+        font-size: 32px;
+    }
+    
+    .solar-container p {
+        font-size: 16px;
+    }
+
+    .solar-embed {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .solar-embed {
+        height: 300px;
+    }
+}
+
+
+
+/*  */
+
+
+/* Gallery Page Styles */
+.gallery-page {
+    background-color: #212121;
+    padding: 4rem 2rem;
+}
+
+.gallery-page h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-page .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.gallery-page .gallery img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-page .gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Contact Page Styles */
+.contact-page {
+    padding: 4rem 2rem;
+    background-color: #151515;
+}
+
+.contact-page h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    margin-top: 0.5rem;
+    font-weight: bold;
+}
+
+form input, form textarea {
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background-color: #202020;
+    color: #ffffff;
+}
+
+form button {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: none;
+    background: #ff5722;
+    color: #fdfcfc;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+form button:hover {
+    background: #e64a19;
+}
+
+/* Footer Styles */
+footer {
+    background: #101010;
+    color: #fbfcfc;
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 1px solid #333;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .hero {
+        height: 50vh;
+        padding: 2rem;
+    }
+
+    .container {
+        padding: 0 2rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul li {
+        margin: 1rem 0;
+    }
+
+    .gallery-page .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+#interactive-space {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(to bottom, #000013, #020024, #090979, #020024);
+    color: white;
+}
+
+#planet-container {
+    margin: 20px auto;
+    width: 300px;
+    height: 300px;
+}
+
+.space-data {
+    margin-top: 30px;
+}
+
+.space-data ul {
+    list-style: none;
+    padding: 0;
+}
+
+.space-data li {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+.astronaut {
+    position: absolute;
+    width: 300px;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+}
+
+/* @@@@ */
+.mission-section {
+    background: url('https://images.unsplash.com/photo-1524182732116-df0261ab5061?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    color: white;
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.mission-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+.mission-section p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-top: 1rem;
+}
+
+.mission-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.mission-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease-in-out;
+    max-width: 300px;
+    text-align: center;
+}
+
+.mission-card:hover {
+    transform: scale(1.05);
+}
+
+.mission-card img {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.mission-card h3 {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+footer {
+    background: #101010;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #333;
+}
+
+
+/* Dropdown Style */
+
+.dropdown {
+    position: relative;
+}
+
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: transparent;
+    /* background: rgba(0, 0, 0, 0.9); */
+    min-width: 160px;
+    list-style: none;
+    top: 100%;
+    left: 0;
+    z-index: 1100;
+    border-radius: 5px;
+    box-shadow: transparent;
+}
+
+.dropdown-menu li {
+    display: block;
+}
+
+.dropdown-menu li a {
+    padding: 5px 10px;
+    display: block;
+    color: white;
+    text-align: left;
+}
+
+.dropdown-menu li a:hover {
+    background: #444;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Show dropdown on click (for mobile) */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        position: relative;
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease;
+    }
+    
+    .dropdown.active .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+/*  */
+
+.planet-section {
+    text-align: center;
+    padding: 50px, 50px;
+    background: #111;
+    color: white;
+}
+
+.planet-info {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background: #222;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.planet-info img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.planet-info p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* ✅ Mercury Banner Image */
+.mercury-banner img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+.mercury-banner {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    width: 100%;
+    overflow: hidden;   
+}
+
+.mercury-banner img {
+    width: 100%;
+    max-width: 1200px; 
+    height: auto;    
+    display: block;
+    margin: 0 auto;  
+    object-fit: cover;
+}
+
+
+/* Mercury Section */
+#mercury-section {
+    position: relative;
+    width: 100%;
+    height: 73vh;
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/05/mercury-from-messenger-pia15160-1920x640-1.jpg') no-repeat center;
+    background-size: cover;
+    margin-top: 40px; 
+}
+
+/* Mercury Name on Left Side */
+.mercury-overlay {
+    position: absolute;
+    left: 5%;  
+    top: 50%; 
+    transform: translateY(-50%);
+}
+
+.mercury-overlay h1 {
+    font-size: 5rem;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.8);
+}
+
+
+/* Venus Hero Section */
+#venus-section {
+    position: relative;
+    margin-top: 18px;
+    width: 100%;
+    height: 510px;
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/05/venus-mariner-10-pia23791-1920x640-1.jpg') no-repeat center center/cover;
+}
+
+/* Overlay to darken the background */
+#venus-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 5%;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+}
+
+/* Text Overlay */
+.venus-overlay {
+    position: absolute;
+    top: 45%;
+    left: 30px;
+    transform: translateY(-50%);
+    color: white;
+}
+
+.venus-overlay h1 {
+    font-size: 100px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.venus-overlay h2 {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.nasa-button {
+    background: linear-gradient(45deg, #ff7e5f, #feb47b);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.nasa-button:hover {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+/* @Earth@ */
+#earth-section {
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/05/earth-1-jpg.webp') no-repeat center center/cover;
+    height: 89vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 5px;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.earth-overlay h1 {
+    font-size: 119px;
+    margin: 0;
+}
+
+.earth-overlay h2 {
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+
+/* MARS */
+#mars-section {
+    background: url('https://www.openaccessgovernment.org/wp-content/uploads/2021/04/dreamstime_xxl_121672573-scaled.jpg') no-repeat center left/cover;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 40px;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.mars-overlay h1 {
+    font-size: 120px;
+    margin: 0;
+}
+
+.mars-overlay h2 {
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+/* ✅ Planet Facts Section - Common for All */
+.planet-facts {
+    padding: 40px 0;
+    background-color: #000000;
+    text-align: left;
+}
+
+.facts-heading a {
+    color: #fff; 
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.facts-heading a:hover .red-arrow {
+    margin-left: 8px; /* Smooth arrow movement */
+    transition: margin-left 0.3s ease;
+}
+
+.red-arrow {
+    color: red;
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+/* ✅ Jupiter Styles */
+#jupiter-section {
+    background: url('https://science.nasa.gov/wp-content/uploads/2023/05/jupiter-marble-pia22946-1920x640-1.jpg');
+    height: 340px;
+    display: flex;
+    align-items: flex-start ;
+    justify-content: flex-start;
+    background-position: top;
+    padding-top: 200px;
+    padding-left: 20px;
+}
+
+.jupiter-overlay h1 {
+    font-size: 130px;
+    font-weight: bold;
+    color: white;
+}
+
+
+/* Saturn Styles */
+#saturn-section {
+    background: url(https://science.nasa.gov/wp-content/uploads/2023/05/saturn-farewell-pia21345-sse-banner-1920x640-1.jpg?w=1536);
+    background-position: center;
+    height: 400px;
+    display: flex;
+    align-items: flex-start ;
+    justify-content: flex-start;
+    padding-top: 140px;
+    padding-left: 10px;
+}
+
+.saturn-overlay h1 {
+    font-size: 130px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Uranus Styles */
+#uranus-section {
+    background: url(https://science.nasa.gov/wp-content/uploads/2023/06/uranus-pia18182-1920x640-1-jpg.webp);
+    background-position: left;
+    background-size: 110%;
+    height: 400px;
+    display: flex;
+    align-items: flex-start ;
+    justify-content: flex-start;
+    padding-top: 140px;
+    padding-left: 20px;
+}
+
+.uranus-overlay h1 {
+    font-size: 120px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Neptune Styles */
+#neptune-section {
+    background: url(https://science.nasa.gov/wp-content/uploads/2023/06/neptune-pia01492-1920x640-2-jpg.webp);
+    background-position: left;
+    background-size: 116.5%;
+    height: 400px;
+    display: flex;
+    align-items: flex-start ;
+    justify-content: flex-start;
+    padding-top: 140px;
+    padding-left: 20px;
+}
+
+.neptune-overlay h1 {
+    font-size: 120px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Pluto Styles */
+#pluto-section {
+    background: url(https://science.nasa.gov/wp-content/uploads/2023/06/pia11709-pluto-heart-1920x640-1.jpg);
+    background-position: left;
+    background-size: 103%;
+    height: 400px;
+    display: flex;
+    align-items: flex-start ;
+    justify-content: flex-start;
+    padding-top: 140px;
+    padding-left: 70px;
+}
+
+.pluto-overlay h1 {
+    font-size: 120px;
+    font-weight: bold;
+    color: white;
+}
+
+
+
+
+/* $$$$$ */
+
+.categories-section {
+    padding: 50px 0;
+    background-color: #000000;
+}
+/* 
+.container {
+    width: 100%;
+    max-width: 1900px;
+    margin: 0 auto;
+} */
+
+.category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.category-item {
+    position: relative;
+    flex: 1 1 calc(33.333% - 20px);
+    max-width: calc(33.333% - 20px);
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.category-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.category-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    transition: background 0.3s ease;
+}
+
+.category-content h3 {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+}
+
+.category-content p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.category-item:hover {
+    transform: translateY(-5px);
+}
+
+.category-item:hover img {
+    transform: scale(1.1);
+}
+
+.category-item:hover .category-content {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 768px) {
+    .category-item {
+        flex: 1 1 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 480px) {
+    .category-item {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+/*  */
+html {
+    scroll-behavior: smooth;
+}
+/*  */
+
+/* ****** */
+
+/* Universe Hero Section */
+#universe-hero {
+    background: url('../images/universe-banner.jpg') no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.universe-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 50px;
+}
+
+/* Universe Content */
+.universe-content {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.universe-content h2 {
+    color: #ff4a4a;
+}
+
+.universe-content p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+
+/*  */
+.info p {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.log {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.log ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.log li {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px;
+    margin: 5px 0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+
+/* Deep Space Section */
+.deep-space-container {
+    display: flex;
+    justify-content: center; /* Centers them horizontally */
+    gap: 20px; /* Adds space between the boxes */
+    flex-wrap: wrap; /* Ensures responsiveness on smaller screens */
+}
+
+.deep-space-box {
+    flex: 1;
+    max-width: 450px; /* Limits width */
+    padding: 20px;
+    border: 2px solid white;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1); /* Light transparent background */
+}
+
+@media (max-width: 768px) {
+    .deep-space-container {
+        flex-direction: column; /* Stacks them on smaller screens */
+    }
+}
+
+.deep-space-heading {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.data-box {
+    background: rgb(0, 0, 0);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    min-width: 300px;
+    border: 2px solid #ffffff;
+}
+
+
+
+
+/* Popup Styling */
+.btn {
+    padding: 12px 24px;
+    font-size: 18px;
+    background: cyan;
+    border: none;
+    color: black;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: rgb(192, 255, 234);
+}
+
+/* Popup Background */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px); /* Blur effect */
+    z-index: 1000;
+}
+
+/* Popup Box */
+.popup-content {
+    background: rgba(0, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 15px cyan;
+    animation: fadeIn 0.5s;
+}
+
+/* Popup Button */
+.popup-content button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: cyan;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: black;
+    border-radius: 5px;
+}
+
+.popup-content button:hover {
+    background: rgb(0, 255, 170);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* 3DPlanets Button */
+/* Mercury */
+.mercury-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.mercury-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.mercury-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.mercury-btn.active iframe {
+    display: block;
+}
+/*  */
+/* VENUS */
+.venus-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.venus-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.venus-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.venus-btn.active iframe {
+    display: block;
+}
+/*EARTH*/
+.earth-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.earth-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.earth-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.earth-btn.active iframe {
+    display: block;
+}
+/* MARS */
+.mars-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.mars-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.mars-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.mars-btn.active iframe {
+    display: block;
+}
+/* JUPITER */
+.jupiter-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.jupiter-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.jupiter-btn iframe {
+    width: 1260px;
+    height: 400px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.jupiter-btn.active iframe {
+    display: block;
+}
+/* SATURN */
+.saturn-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.saturn-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.saturn-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.saturn-btn.active iframe {
+    display: block;
+}
+/* URANUS */
+.uranus-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.uranus-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.uranus-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.uranus-btn.active iframe {
+    display: block;
+}
+/* NEPTUNE */
+.neptune-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.neptune-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.neptune-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.neptune-btn.active iframe {
+    display: block;
+}
+/* PLUTO */
+.pluto-container {
+    text-align: center;
+    margin-top: 20px;
+}
+.pluto-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 1px;
+    font-weight: bold;
+    font-size: 16px;
+    width: 200px;
+    margin: auto;
+}
+.pluto-btn iframe {
+    width: 1260px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    display: none;
+}
+.pluto-btn.active iframe {
+    display: block;
+}
+
+
+
+
+/* GALLERY SECTION */
+#gallery {
+    text-align: center;
+    padding: 50px 0;
+}
+
+#gallery h2 {
+    font-size: 2.5em;
+    color: #ffffff;
+}
+
+.image-card {
+    display: inline-block;
+    background-color: #1f2833;
+    padding: 15px;
+    margin: 15px;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(102, 252, 241, 0.3);
+    transition: transform 0.3s ease-in-out;
+}
+
+.image-card:hover {
+    transform: scale(1.05);
+}
+
+.image-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.image-card h3 {
+    font-size: 1.2em;
+    color: #8fecff;
+    margin: 10px 0;
+}
+
+.image-card p {
+    font-size: 0.9em;
+    color: #c5c6c7;
+}
+
+/*  */
+.solar-system {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.solar-system h2 {
+    font-size: 32px;
+    color: #ffffff;
+}
+
+.solar-system p {
+    font-size: 18px;
+    color: #c5c6c7;
+    margin-bottom: 20px;
+}
+
+/* SCROLL DOWN ICON */
+.scroll-down {
+    position: absolute;
+    bottom: 20px;
+    left: 48%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+}
+
+.scroll-down img {
+    width: 40px; /* Adjust size as needed */
+    opacity: 0.8;
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+/* FOOTER CONTACT */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-contact a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* KIDS ZONE */
+.kids-zone {
+    padding: 40px;
+    background: #000000;
+    color: white;
+    text-align: center;
+}
+
+.kids-zone h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.kids-zone p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.feature-card {
+    background: #1c1c3c;
+    border-radius: 10px;
+    padding: 20px;
+    width: 280px;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.feature-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #00ccff;
+    color: black;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* Kids Zone Rocket-Launch */
+body.rocket-simulator-body {
+    background: radial-gradient(#0b1d37, #000);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  .rocket-container {
+    position: relative;
+    height: 530px;
+    margin-top: 50px;
+  }
+
+  .rocket {
+    width: 150px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    transition: transform 3s ease-in;
+    opacity: 1;
+  }
+
+  .launch-btn {
+    padding: 10px 25px;
+    font-size: 18px;
+    background: #4ac1ff;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 30px;
+  }
+
+  .launch-btn:hover {
+    background-color: #38a0d9;
+  }
+
+  .countdown {
+    font-size: 48px;
+    margin-top: 20px;
+    color: #ffcd42;
+  }
+
+/* Kids Zone Space Quiz */
+  body.space-quiz-body{
+    height: 100vh;
+    background: linear-gradient(to bottom, #020024, #090979, #00d4ff);
+    font-family: 'Comic Sans MS', sans-serif;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+  }
+  
+  .quiz-container {
+    background: rgba(0,0,0,0.5);
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+  }
+  
+  .question-box {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .options-box button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #ffcd42;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #000;
+    transition: background 0.3s ease;
+  }
+  
+  .options-box button:hover {
+    background-color: #ffc107;
+  }
+  
+  .next-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #4ac1ff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .result-box {
+    font-size: 20px;
+    margin-top: 15px;
+    color: #00ff99;
+  }
+ 
+/* CTS */
+#secretButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    background-color: #000;
+    color: #00ffcc;
+    border: 2px solid #ffffff;
+    padding: 0.6rem 1.2rem;
+    font-family: 'Courier New', monospace;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 9999;
+    transition: all 0.3s ease;
+  }
+  
+  #secretButton:hover {
+    background-color: #8fc1b7;
+    color: #000;
+  }
+
+  
+/* Planetry Module for Mercury */
+#mercury-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .mercury-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .mercury-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .mercury-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .mercury-data-box:last-child {
+    border-right: none;
+  }
+  
+  .mercury-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .mercury-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .mercury-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }
+
+/* Planetry Module for Venus */
+#venus-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .venus-header {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .venus-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .venus-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .venus-data-box:last-child {
+    border-right: none;
+  }
+  
+  .venus-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .venus-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .venus-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }
+  
+/* Planetry Module for Earth */
+#earth-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .earth-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .earth-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .earth-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .earth-data-box:last-child {
+    border-right: none;
+  }
+  
+  .earth-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .earth-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .earth-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }
+
+/* Planetry Module for Mars */
+#mars-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .mars-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .mars-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .mars-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .mars-data-box:last-child {
+    border-right: none;
+  }
+  
+  .mars-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .mars-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .mars-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }
+
+/* Planetry Module for Jupiter */
+#jupiter-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .jupiter-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .jupiter-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .jupiter-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .jupiter-data-box:last-child {
+    border-right: none;
+  }
+  
+  .jupiter-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .jupiter-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .jupiter-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }
+
+/* Planetry Module for Saturn */
+#saturn-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .saturn-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .saturn-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .saturn-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .saturn-data-box:last-child {
+    border-right: none;
+  }
+  
+  .saturn-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .saturn-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .saturn-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }  
+
+/* Planetry Module for Uranus */
+#uranus-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .uranus-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .uranus-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .uranus-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .uranus-data-box:last-child {
+    border-right: none;
+  }
+  
+  .uranus-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .uranus-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .uranus-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }   
+
+/* Planetry Module for Neptune */
+#neptune-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .neptune-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .neptune-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .neptune-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .neptune-data-box:last-child {
+    border-right: none;
+  }
+  
+  .neptune-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .neptune-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .neptune-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }   
+
+/* Planetry Module for Pluto */
+#pluto-right-now-section {
+    background-color: #0b0b0b;
+    padding: 40px 30px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .pluto-header {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  .pluto-data-container {
+    display: flex;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    margin-top: 10px;
+  }
+  
+  .pluto-data-box {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #444;
+  }
+  
+  .pluto-data-box:last-child {
+    border-right: none;
+  }
+  
+  .pluto-data-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  
+  .pluto-data-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .pluto-unit {
+    font-size: 16px;
+    margin-left: 5px;
+    color: #ccc;
+  }     

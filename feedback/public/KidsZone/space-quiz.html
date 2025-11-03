@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Space Quiz Game</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    body.space-quiz-body {
+      background: linear-gradient(to bottom, #020024, #090979, #00d4ff);
+      font-family: 'Comic Sans MS', sans-serif;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .quiz-container {
+      background: rgba(0,0,0,0.5);
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .question-box {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .options-box button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #ffcd42;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #000;
+      transition: background 0.3s ease;
+    }
+
+    .options-box button:hover {
+      background-color: #ffc107;
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      margin-left: auto;
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #4ac1ff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .result-box {
+      font-size: 20px;
+      margin-top: 15px;
+      color: #00ff99;
+    }
+  </style>
+</head>
+<body class="space-quiz-body">
+
+  <h1>  Space Quiz Game</h1>
+  <div id="questionBox" class="question-box"></div>
+  <div id="optionsBox" class="options-box"></div>
+  <div id="resultBox" class="result-box"></div>
+  <button id="nextBtn" class="next-btn">Next</button>
+
+  <script>
+    const quiz = [
+  {
+    question: "Which planet is known as the Red Planet?",
+    options: ["Earth", "Mars", "Jupiter", "Venus"],
+    answer: "Mars"
+  },
+  {
+    question: "What is the name of our galaxy?",
+    options: ["Andromeda", "Milky Way", "Mars Galaxy", "Solar System"],
+    answer: "Milky Way"
+  },
+  {
+    question: "Which planet has the most moons?",
+    options: ["Jupiter", "Saturn", "Mars", "Earth"],
+    answer: "Saturn"
+  },
+  {
+    question: "Who was the first person to walk on the Moon?",
+    options: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "John Glenn"],
+    answer: "Neil Armstrong"
+  },
+  {
+    question: "What does NASA stand for?",
+    options: ["National Aeronautics and Space Administration", "New American Space Agency", "National Association of Space Adventures", "Navigation and Space Agency"],
+    answer: "National Aeronautics and Space Administration"
+  },
+  {
+    question: "Which planet is closest to the Sun?",
+    options: ["Earth", "Mars", "Mercury", "Venus"],
+    answer: "Mercury"
+  },
+  {
+    question: "What is the hottest planet in the solar system?",
+    options: ["Venus", "Mercury", "Mars", "Jupiter"],
+    answer: "Venus"
+  },
+  {
+    question: "How many planets are in our solar system?",
+    options: ["7", "8", "9", "10"],
+    answer: "8"
+  },
+  {
+    question: "Which is the largest planet?",
+    options: ["Earth", "Jupiter", "Saturn", "Neptune"],
+    answer: "Jupiter"
+  },
+  {
+    question: "Which planet is famous for its beautiful rings?",
+    options: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    answer: "Saturn"
+  },
+  {
+    question: "What is a comet mostly made of?",
+    options: ["Dust and ice", "Rock and metal", "Fire and gas", "Water and lava"],
+    answer: "Dust and ice"
+  },
+  {
+    question: "Which planet is known for having giant storms, like the Great Red Spot?",
+    options: ["Saturn", "Jupiter", "Uranus", "Neptune"],
+    answer: "Jupiter"
+  },
+  {
+    question: "Which spacecraft carried the first humans to the Moon?",
+    options: ["Apollo 11", "Voyager 1", "Chandrayaan", "Hubble"],
+    answer: "Apollo 11"
+  },
+  {
+    question: "Which planet is called Earth’s twin?",
+    options: ["Mars", "Venus", "Mercury", "Neptune"],
+    answer: "Venus"
+  },
+  {
+    question: "Which planet spins on its side?",
+    options: ["Uranus", "Saturn", "Earth", "Jupiter"],
+    answer: "Uranus"
+  },
+  {
+    question: "Which planet has the longest day?",
+    options: ["Mercury", "Venus", "Mars", "Neptune"],
+    answer: "Venus"
+  },
+  {
+    question: "What is the Sun?",
+    options: ["A planet", "A star", "A moon", "A comet"],
+    answer: "A star"
+  },
+  {
+    question: "What do astronauts wear in space?",
+    options: ["Lab coats", "Jet suits", "Space suits", "Parachutes"],
+    answer: "Space suits"
+  },
+  {
+    question: "Which country launched the first satellite into space?",
+    options: ["USA", "India", "Russia", "China"],
+    answer: "Russia"
+  },
+  {
+    question: "What is the name of the first artificial satellite?",
+    options: ["Apollo", "Sputnik", "Chandrayaan", "Hubble"],
+    answer: "Sputnik"
+  }
+];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionBox = document.getElementById("questionBox");
+    const optionsBox = document.getElementById("optionsBox");
+    const resultBox = document.getElementById("resultBox");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function showQuestion() {
+      let q = quiz[currentQuestion];
+      questionBox.innerText = q.question;
+      optionsBox.innerHTML = "";
+
+      q.options.forEach(option => {
+        let btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsBox.appendChild(btn);
+      });
+
+      resultBox.innerText = "";
+      nextBtn.style.display = "none";
+    }
+
+    function checkAnswer(selected) {
+      let correct = quiz[currentQuestion].answer;
+      if (selected === correct) {
+        resultBox.innerText = "✅ Correct!";
+        score++;
+      } else {
+        resultBox.innerText = `❌ Oops! Correct answer: ${correct}`;
+      }
+      nextBtn.style.display = "block";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quiz.length) {
+        showQuestion();
+      } else {
+        questionBox.innerText = "🎉 Quiz Completed!";
+        optionsBox.innerHTML = "";
+        resultBox.innerText = `You scored ${score} out of ${quiz.length}`;
+        nextBtn.style.display = "none";
+
+        // Play Again Button
+        const playAgainBtn = document.createElement("button");
+        playAgainBtn.innerText = "🔁 Play Again";
+        playAgainBtn.className = "next-btn";
+        playAgainBtn.onclick = () => location.reload();
+
+        // Go to Kids Zone Button
+        const goBackBtn = document.createElement("button");
+        goBackBtn.innerText = "Go to Kids Zone";
+        goBackBtn.className = "next-btn";
+        goBackBtn.style.marginTop = "10px";
+        goBackBtn.onclick = () => window.location.href = "../kids.html";
+
+        optionsBox.appendChild(playAgainBtn);
+        optionsBox.appendChild(goBackBtn);
+      }
+    }
+
+    nextBtn.addEventListener("click", nextQuestion);
+
+    // Start Quiz
+    showQuestion();
+  </script>
+
+</body>
+</html>

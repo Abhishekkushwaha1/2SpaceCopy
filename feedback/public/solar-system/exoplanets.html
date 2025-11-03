@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exoplanets | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                <li><a href="../gallery.html">Gallery</a></li>
+                <li><a href="../kids.html">Kids Zone</a></li>
+            </ul>
+        </nav>
+    </div>  
+</header>
+
+<h1>NASA Exoplanets List</h1>
+<ul id="exoplanet-list"></ul>
+
+<div id="exoplanetData">Loading Exoplanet Data...</div>
+
+
+<script>
+   fetch('https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+top+10+pl_name,hostname,disc_year+from+pscomppars&format=json')
+  .then(response => response.json())
+  .then(data => {
+    let output = "<h2>Confirmed Exoplanets</h2><ul>";
+    data.forEach(planet => {
+      output += `<li><strong>${planet.pl_name}</strong> - Discovered in ${planet.disc_year} (Host Star: ${planet.hostname})</li>`;
+    });
+    output += "</ul>";
+    document.getElementById("exoplanetData").innerHTML = output;
+  })
+  .catch(error => console.error('Error fetching data:', error));
+
+    </script>
+
+
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+</body>
+</html>

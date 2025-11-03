@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestiq - Missions</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+body.missions-body {
+    background: #000;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  
+  .missions-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+  }
+  
+  .mission-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    width: 300px;
+    text-align: left;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  
+  .mission-card:hover {
+    transform: translateY(-8px);
+    background: rgba(74, 193, 255, 0.1);
+  }
+  
+  .mission-title {
+    font-size: 22px;
+    color: #4ac1ff;
+    margin-bottom: 10px;
+  }
+  
+  .mission-year {
+    font-size: 16px;
+    color: #ccc;
+    margin-bottom: 10px;
+  }
+  
+  .mission-description {
+    font-size: 15px;
+    color: #bbb;
+  }
+</style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CELESTIQ</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solar-system/solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="solar-system/mercury.html">Mercury</a></li>
+                            <li><a href="solar-system/venus.html">Venus</a></li>
+                            <li><a href="solar-system/earth.html">Earth</a></li>
+                            <li><a href="solar-system/mars.html">Mars</a></li>
+                            <li><a href="solar-system/jupiter.html">Jupiter</a></li>
+                            <li><a href="solar-system/saturn.html">Saturn</a></li>
+                            <li><a href="solar-system/uranus.html">Uranus</a></li>
+                            <li><a href="solar-system/neptune.html">Neptune</a></li>
+                            <li><a href="solar-system/pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>
+</header>
+
+<section id="missions" class="content">
+    <div class="container">
+        <div id="missions-container" class="missions-grid">
+    </div>
+</div>
+</section>   
+<body class="missions-body">
+    <h1>Space Missions</h1>
+  
+    <div class="missions-container">
+      <div class="mission-card">
+        <div class="mission-title">Apollo 11</div>
+        <div class="mission-year">1969</div>
+        <div class="mission-description">First human landing on the Moon. Neil Armstrong and Buzz Aldrin walked on the surface.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Voyager 1</div>
+        <div class="mission-year">1977</div>
+        <div class="mission-description">First spacecraft to enter interstellar space; still sending signals from deep space.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Hubble Space Telescope</div>
+        <div class="mission-year">1990</div>
+        <div class="mission-description">Telescope orbiting Earth, capturing images of the deep universe and galaxies.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Mars Pathfinder</div>
+        <div class="mission-year">1996</div>
+        <div class="mission-description">First successful rover mission on Mars (Sojourner rover). Paved the way for future Mars exploration.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">International Space Station (ISS)</div>
+        <div class="mission-year">1998</div>
+        <div class="mission-description">Largest human-made structure in orbit; international research station in space.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Chandrayaan-1 (India)</div>
+        <div class="mission-year">2008</div>
+        <div class="mission-description">India's first lunar probe. Discovered water molecules on the Moon’s surface.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Curiosity Rover</div>
+        <div class="mission-year">2011</div>
+        <div class="mission-description">Mars rover studying geology and climate, preparing for future human missions to Mars.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Mangalyaan (Mars Orbiter Mission)</div>
+        <div class="mission-year">2013</div>
+        <div class="mission-description">India’s first interplanetary mission; successful Mars orbit on first attempt at low cost.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">James Webb Space Telescope</div>
+        <div class="mission-year">2021</div>
+        <div class="mission-description">Most powerful space telescope; observing early galaxies, exoplanets, and deep universe mysteries.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Chandrayaan-3 (India)</div>
+        <div class="mission-year">2023</div>
+        <div class="mission-description">Successful soft landing near Moon's South Pole; major achievement for India's space program.</div>
+      </div>
+  
+      <div class="mission-card">
+        <div class="mission-title">Artemis I</div>
+        <div class="mission-year">2022</div>
+        <div class="mission-description">NASA’s mission to test the new lunar rocket and spacecraft systems for human return to the Moon.</div>
+      </div>
+  
+    </div>
+  
+  </body>
+  </html>
+
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

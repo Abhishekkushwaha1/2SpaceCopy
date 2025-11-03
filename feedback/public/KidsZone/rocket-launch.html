@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rocket Launch Simulator</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    body.rocket-simulator-body {
+      background: radial-gradient(#0b1d37, #000);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .rocket-container {
+      position: relative;
+      height: 530px;
+      margin-top: 50px;
+    }
+
+    .rocket {
+      width: 150px;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      transition: transform 3s ease-in;
+      opacity: 1;
+    }
+
+    .launch-btn {
+      padding: 10px 25px;
+      font-size: 18px;
+      background: #4ac1ff;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+
+    .launch-btn:hover {
+      background-color: #38a0d9;
+    }
+
+    .countdown {
+      font-size: 48px;
+      margin-top: 20px;
+      color: #ffcd42;
+    }
+  </style>
+</head>
+<body class="rocket-simulator-body">
+
+  <h1>Rocket Launch Simulator</h1>
+  <p>Press the button and watch your rocket blast off!</p>
+
+  <div class="countdown" id="countdown">3</div>
+
+  <button id="launchBtn" class="launch-btn" onclick="toggleLaunch()">Launch</button>
+
+  <div class="rocket-container">
+    <img src="rocket.png" alt="Rocket" class="rocket" id="rocket" />
+  </div>
+
+  <audio id="launchSound" src="rocket_launch.mp3" preload="auto"></audio>
+
+  <script>
+    let countdownNumber = 3;
+    let launched = false;
+    const countdownEl = document.getElementById('countdown');
+    const rocketEl = document.getElementById('rocket');
+    const btn = document.getElementById('launchBtn');
+    const sound = document.getElementById('launchSound');
+
+    function toggleLaunch() {
+      if (!launched) {
+        startCountdown();
+      } else {
+        resetRocket();
+      }
+    }
+
+    function startCountdown() {
+      countdownNumber = 3;
+      countdownEl.textContent = countdownNumber;
+      countdownEl.style.display = 'block';
+      rocketEl.style.transition = "transform 3s ease-in, opacity 0.5s ease";
+      rocketEl.style.transform = "translateX(-50%) translateY(0)";
+      rocketEl.style.opacity = 1;
+      btn.disabled = true;
+
+      const countdownInterval = setInterval(() => {
+        countdownNumber--;
+        if (countdownNumber === 0) {
+          clearInterval(countdownInterval);
+          countdownEl.style.display = 'none';
+
+          sound.currentTime = 0;
+          sound.play(); // Sound on launch
+
+          rocketEl.style.transform = "translateX(-50%) translateY(-150vh)";
+          btn.textContent = "Relaunch";
+          btn.disabled = false;
+          launched = true;
+        } else {
+          countdownEl.textContent = countdownNumber;
+        }
+      }, 1000);
+    }
+
+    function resetRocket() {
+      // Instantly hide rocket
+      rocketEl.style.transition = "none";
+      rocketEl.style.opacity = 0;
+
+      // Wait a bit and bring it back to original position smoothly
+      setTimeout(() => {
+        rocketEl.style.transform = "translateX(-50%) translateY(0)";
+        rocketEl.style.transition = "transform 3s ease-in, opacity 1s ease";
+        rocketEl.style.opacity = 1;
+      }, 100);
+
+      countdownEl.textContent = "3";
+      countdownEl.style.display = 'block';
+      btn.textContent = "Launch";
+      launched = false;
+    }
+  </script>
+
+</body>
+</html>

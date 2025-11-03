@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+<!-- Earth Hero Section -->
+    <section id="earth-section">
+        <div class="earth-overlay">
+            <h1>Earth</h1>
+            <h2>Our home planet</h2>
+        </div>
+    </section>
+
+<!-- Earth Facts Section -->
+<section class="earth-facts">
+    <div class="container">
+        <h2 class="facts-heading">
+            <a href="earth-facts.html" target="_self">
+                Interesting Facts About Earth <span class="red-arrow">➜</span>
+            </a>
+        </h2>
+    </div>
+</section>
+
+<!-- Earth Planetry Module -->
+<section id="earth-right-now-section"></section>
+<!--  -->
+
+ <!-- NASA Eyes 3D Live View -->
+<div class="earth-container">
+    <button class="earth-btn" onclick="toggleEarth(this)">
+        Open Earth in 3D 
+        <iframe id="earth-iframe" allowfullscreen></iframe>
+    </button>
+</div>
+<script>
+function toggleEarth(btn) {
+    const iframe = btn.querySelector("iframe");
+// Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const earthURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvZWFydGg=";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(earthURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+</script>
+
+<script>
+  function loadEarthRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let earthDistance = 92960000; // starting distance in miles (approx avg distance from Sun)
+
+  const earthSection = document.getElementById('earth-right-now-section');
+
+  earthSection.innerHTML = `
+    <div class="earth-heading">EARTH RIGHT NOW</div>
+    <div class="earth-separator"></div>
+    <div class="earth-data-container">
+      <div class="earth-data-box">
+        <div class="earth-data-title">Distance from Sun</div>
+        <div class="earth-data-value" id="earth-distance">Loading...</div>
+      </div>
+      <div class="earth-data-box">
+        <div class="earth-data-title">One Way Light Time to the Sun</div>
+        <div class="earth-data-value" id="earth-light">Loading...</div>
+      </div>
+      <div class="earth-data-box">
+        <div class="earth-data-title">Length of Year</div>
+        <div class="earth-data-value">365.25<span class="earth-unit">Earth Days</span></div>
+      </div>
+      <div class="earth-data-box">
+        <div class="earth-data-title">Planet Type</div>
+        <div class="earth-data-value"><span class="earth-unit">Our Home Planet</span></div>
+      </div>
+    </div>
+  `;
+
+  function updateEarthData() {
+    earthDistance += Math.random() * 10 - 5;
+    const kmDistance = earthDistance  *  MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('earth-distance').innerHTML = `
+      ${Math.floor(earthDistance).toLocaleString()} <span class="earth-unit">MI KM</span>
+    `;
+    document.getElementById('earth-light').innerHTML = `
+      ${lightTime} <span class="earth-unit">mins</span>
+    `;
+  }
+
+  updateEarthData();
+  setInterval(updateEarthData, 2000);
+}
+
+// Only run on earth.html
+if (window.location.pathname.includes("earth.html")) {
+  loadEarthRightNow();
+}
+
+</script>
+   
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+</body>
+</html>

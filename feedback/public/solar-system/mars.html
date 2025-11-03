@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="../solar-system/solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+<!-- Mars Hero Section -->
+    <section id="mars-section">
+        <div class="mars-overlay">
+            <h1>Mars</h1>
+            <h2>The Red Planet</h2>
+        </div>
+    </section>
+<!-- Mars Facts Section -->
+<section class="planet-facts">
+    <div class="container">
+        <h2 class="facts-heading">
+            <a href="mars-facts.html" target="_self">
+                Interesting Facts About Mars <span class="red-arrow">➜</span>
+            </a>
+        </h2>
+    </div>
+</section>
+<!-- Mars Planetry Module -->
+<section id="mars-right-now-section"></section>
+<!--  -->
+
+<!-- NASA Eyes 3D Live View -->
+<div class="mars-container">
+    <button class="mars-btn" onclick="toggleMars(this)">
+        Open Mars in 3D 
+        <iframe id="mars-iframe" allowfullscreen></iframe>
+    </button>
+</div>
+<script>
+   function toggleMars(btn) {
+    const iframe = btn.querySelector("iframe");
+    // Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const marsURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvbWFycw==";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(marsURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+(function() {
+    const encoded = [
+      "aHR0cHM6", "Ly9z", "b2xh", "cnN5", "c3RlbS5u", "YXNhLmdv", "di9t", "b2R1", "bGUvODA="
+    ];
+    const iframe = document.createElement('iframe');
+    iframe.src = atob(encoded.join(''));
+    iframe.width = "100%";
+    iframe.height = "300";
+    iframe.allowFullscreen = true;
+    iframe.style.border = "none";
+    document.getElementById('nasa-module-container').appendChild(iframe);
+  })();
+  </script>
+
+<script>
+  function loadMarsRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let marsDistance = 141600000; // starting distance in miles (approx avg distance from Sun)
+
+  const marsSection = document.getElementById('mars-right-now-section');
+
+  marsSection.innerHTML = `
+    <div class="mars-heading">MARS RIGHT NOW</div>
+    <div class="mars-separator"></div>
+    <div class="mars-data-container">
+      <div class="mars-data-box">
+        <div class="mars-data-title">Distance from Sun</div>
+        <div class="mars-data-value" id="mars-distance">Loading...</div>
+      </div>
+      <div class="mars-data-box">
+        <div class="mars-data-title">One Way Light Time to the Sun</div>
+        <div class="mars-data-value" id="mars-light">Loading...</div>
+      </div>
+      <div class="mars-data-box">
+        <div class="mars-data-title">Length of Year</div>
+        <div class="mars-data-value">687<span class="mars-unit">Earth Days</span></div>
+      </div>
+      <div class="mars-data-box">
+        <div class="mars-data-title">Planet Type</div>
+        <div class="mars-data-value"><span class="mars-unit">Red Planet</span></div>
+      </div>
+    </div>
+  `;
+
+  function updateMarsData() {
+    marsDistance += Math.random() * 20 - 10; // thoda variation
+    const kmDistance = marsDistance * MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('mars-distance').innerHTML = `
+      ${Math.floor(marsDistance).toLocaleString()} <span class="mars-unit">MI  KM</span>
+    `;
+    document.getElementById('mars-light').innerHTML = `
+      ${lightTime} <span class="mars-unit">mins</span>
+    `;
+  }
+
+  updateMarsData();
+  setInterval(updateMarsData, 2000);
+}
+
+// Only run on mars.html
+if (window.location.pathname.includes("mars.html")) {
+  loadMarsRightNow();
+}
+
+</script>
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 Celestiq | All Rights Reserved</p>
+            <div class="footer-contact">
+                <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+            </div>
+    </footer>
+
+</body>
+</html>

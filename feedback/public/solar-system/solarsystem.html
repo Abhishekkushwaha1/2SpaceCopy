@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestiq - Missions</title>
+    <link rel="stylesheet" href="../styles.css">
+<style>
+.solar-title {
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+  margin-top: 50px;
+  font-weight: bold;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.solar-description {
+  font-size: 1.1rem;
+  color: #cccccc;
+  margin-bottom: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+</style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CELESTIQ</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="../solar-system/solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../solar-system/mercury.html">Mercury</a></li>
+                            <li><a href="../solar-system/venus.html">Venus</a></li>
+                            <li><a href="../solar-system/earth.html">Earth</a></li>
+                            <li><a href="../solar-system/mars.html">Mars</a></li>
+                            <li><a href="../solar-system/jupiter.html">Jupiter</a></li>
+                            <li><a href="../solar-system/saturn.html">Saturn</a></li>
+                            <li><a href="../solar-system/uranus.html">Uranus</a></li>
+                            <li><a href="../solar-system/neptune.html">Neptune</a></li>
+                            <li><a href="../solar-system/pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>
+</header>
+
+<section class="solar-system-wrapper">
+    <h2 class="solar-title">Explore the Solar System</h2>
+    <p class="solar-description">
+        Experience a real-time interactive view of the Solar System powered by NASA Eyes.
+      </p>
+  
+    <div id="nasa-eyes-container" style="width:100%; height:600px;"></div>
+</section>
+  
+<script>
+// Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+const solarsystemUrl = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvc29sYXItc3lzdGVtLyMv";
+const iframe = document.createElement("iframe");
+    iframe.src = atob(solarsystemUrl);
+    iframe.width = "100%";
+    iframe.height = "600";
+    iframe.frameBorder = "0";
+    iframe.allowFullscreen = true;
+    iframe.loading = "lazy";
+document.getElementById("nasa-eyes-container").appendChild(iframe);
+</script>
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+</body>
+</html>

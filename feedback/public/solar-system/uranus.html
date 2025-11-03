@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uranus | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+    <!-- Uranus Hero Section -->
+    <section id="uranus-section">
+        <div class="uranus-overlay">
+            <h1>Uranus</h1>
+            <h2>The Ice Giant</h2>
+        </div>
+    </section>
+
+
+    <!-- Uranus Facts Section -->
+    <section class="planet-facts">
+        <div class="container">
+            <h2 class="facts-heading">
+                <a href="uranus-facts.html" target="_self">
+                    Interesting Facts About Uranus <span class="red-arrow">➜</span>
+                </a>
+            </h2>
+        </div>
+</section>
+
+<!-- Uranus Planetry Module -->
+<section id="uranus-right-now-section"></section>
+<!--  -->
+
+<!-- NASA Eyes 3D Live View -->
+<div class="uranus-container">
+        <button class="uranus-btn" onclick="toggleUranus(this)">
+            Open Uranus in 3D 
+            <iframe id="uranus-iframe" allowfullscreen></iframe>
+        </button>
+    </div>
+<script>
+    function toggleUranus(btn) {
+    const iframe = btn.querySelector("iframe");
+// Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const uranusURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvdXJhbnVz";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(uranusURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+</script>
+
+<script>
+    function loadUranusRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let uranusDistance = 1784000000; // average distance from Sun in miles
+
+  const uranusSection = document.getElementById('uranus-right-now-section');
+
+  uranusSection.innerHTML = `
+    <div class="uranus-heading">URANUS RIGHT NOW</div>
+    <div class="uranus-separator"></div>
+    <div class="uranus-data-container">
+      <div class="uranus-data-box">
+        <div class="uranus-data-title">Distance from Sun</div>
+        <div class="uranus-data-value" id="uranus-distance">Loading...</div>
+      </div>
+      <div class="uranus-data-box">
+        <div class="uranus-data-title">One Way Light Time to the Sun</div>
+        <div class="uranus-data-value" id="uranus-light">Loading...</div>
+      </div>
+      <div class="uranus-data-box">
+        <div class="uranus-data-title">Length of Year</div>
+        <div class="uranus-data-value">30,687<span class="uranus-unit">Earth Days</span></div>
+      </div>
+      <div class="uranus-data-box">
+        <div class="uranus-data-title">Planet Type</div>
+        <div class="uranus-data-value"><span class="uranus-unit">Ice Giant</span></div>
+      </div>
+    </div>
+  `;
+
+  function updateUranusData() {
+    uranusDistance += Math.random() * 80 - 40;
+    const kmDistance = uranusDistance * MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('uranus-distance').innerHTML = `
+      ${Math.floor(uranusDistance).toLocaleString()} <span class="uranus-unit">MI</span>
+    `;
+    document.getElementById('uranus-light').innerHTML = `
+      ${lightTime} <span class="uranus-unit">mins</span>
+    `;
+  }
+
+  updateUranusData();
+  setInterval(updateUranusData, 2000);
+}
+
+// Only run if uranus.html
+if (window.location.pathname.includes("uranus.html")) {
+  loadUranusRightNow();
+}
+
+</script>
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+</body>
+</html>

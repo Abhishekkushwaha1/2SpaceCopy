@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercury | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="../solar-system/solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+<!--Mercury Hero Section -->
+    <section id="mercury-section">
+        <div class="mercury-overlay">
+            <h1>Mercury</h1>
+            <h2>The Smallest Planet</h2>
+        </div>
+    </section>
+
+<!--Mercury Facts Section -->
+<section class="mercury-facts">
+    <div class="container">
+        <h2 class="facts-heading">
+            <a href="mercury-facts.html" target="_self">
+                Interesting Facts About Mercury <span class="red-arrow">➜</span>
+            </a>
+        </h2>
+    </div>
+</section>
+
+<!-- Mercury Planetry Module -->
+<section id="mercury-right-now-section"></section>
+<!--  -->
+
+<!-- NASA Eyes 3D Live View Section -->
+<div class="mercury-container">
+    <button class="mercury-btn" onclick="toggleMercury(this)">
+        Open Mercury in 3D 
+        <iframe id="mercury-iframe" allowfullscreen></iframe>
+    </button>
+</div>
+
+<script>
+function toggleMercury(btn) {
+    const iframe = btn.querySelector("iframe");
+// Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+const mercuryURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvbWVyY3VyeQ=="; 
+    if (!btn.classList.contains("active")) {
+    iframe.src = atob(mercuryURL); 
+    btn.classList.add("active");
+   } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+        }
+}
+
+// 
+//Planetry Module for Mercury
+function loadMercuryRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let mercuryDistance = 42696139; // miles initial
+
+const mercurySection = document.getElementById('mercury-right-now-section');
+
+  mercurySection.innerHTML = `
+    <div class="mercury-header">MERCURY RIGHT NOW</div>
+    <div class="mercury-data-container">
+      <div class="mercury-data-box">
+        <div class="mercury-data-label">Distance from Sun</div>
+        <div class="mercury-data-value" id="mercury-distance">Loading...</div>
+      </div>
+      <div class="mercury-data-box">
+        <div class="mercury-data-label">One Way Light Time to the Sun</div>
+        <div class="mercury-data-value" id="mercury-light-time">Loading...</div>
+      </div>
+      <div class="mercury-data-box">
+        <div class="mercury-data-label">Length of Year</div>
+        <div class="mercury-data-value">
+          88 <span class="mercury-unit">Earth Days</span>
+        </div>
+      </div>
+      <div class="mercury-data-box">
+        <div class="mercury-data-label">Planet Type</div>
+        <div class="mercury-data-value">
+          Rocky
+        </div>
+      </div>
+    </div>
+  `;
+
+  function updateMercuryData() {
+    mercuryDistance += Math.random() * 10 - 5;
+    const kmDistance = mercuryDistance * MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('mercury-distance').innerHTML = `
+      ${Math.floor(mercuryDistance).toLocaleString()}<span class="mercury-unit"> MI KM</span>
+    `;
+    document.getElementById('mercury-light-time').innerHTML = `
+      ${lightTime} <span class="mercury-unit">mins</span>
+    `;
+  }
+
+  updateMercuryData();
+  setInterval(updateMercuryData, 2000);
+}
+// Run only on mercury.html
+if (window.location.pathname.includes("mercury.html")) {
+  loadMercuryRightNow();
+}
+</script>
+
+<!--  -->
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+</body>
+</html>

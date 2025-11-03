@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venus | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <!-- ✅ Navigation Bar -->
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="../solar-system/solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+    <!-- Venus Hero Section with Name Overlay -->
+    <section id="venus-section">
+        <div class="venus-overlay">
+            <h1>Venus</h1>
+            <h2>Earth's Twin</h2>
+        </div>
+    </section>
+
+<!-- Venus Facts Section -->
+<section class="planet-facts">
+    <div class="container">
+        <h2 class="facts-heading">
+            <a href="venus-facts.html" target="_self">
+                Interesting Facts About Venus <span class="red-arrow">➜</span>
+            </a>
+        </h2>
+    </div>
+</section>
+
+<!-- Venus Planetry Module -->
+<section id="venus-right-now-section"></section>
+<!--  -->
+
+<!-- NASA Eyes 3D Live View Section -->
+<div class="venus-container">
+    <button class="venus-btn" onclick="toggleVenus(this)">
+        Open Venus in 3D 
+        <iframe id="venus-iframe" allowfullscreen></iframe>
+    </button>
+</div>
+
+ <script>
+    function toggleVenus(btn) {
+    const iframe = btn.querySelector("iframe");
+    // Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const venusURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvdmVudXM=";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(venusURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+</script>
+
+<script>
+//Planetry Module for  Venus
+function loadVenusRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let venusDistance = 67236000; // starting distance in miles
+
+  const venusSection = document.getElementById('venus-right-now-section');
+
+  venusSection.innerHTML = `
+    <div class="venus-heading">VENUS RIGHT NOW</div>
+    <div class="venus-separator"></div>
+    <div class="venus-data-container">
+      <div class="venus-data-box">
+        <div class="venus-data-title">Distance from Sun</div>
+        <div class="venus-data-value" id="venus-distance">Loading...</div>
+      </div>
+      <div class="venus-data-box">
+        <div class="venus-data-title">One Way Light Time to the Sun</div>
+        <div class="venus-data-value" id="venus-light">Loading...</div>
+      </div>
+      <div class="venus-data-box">
+        <div class="venus-data-title">Length of Year</div>
+        <div class="venus-data-value">225<span class="venus-unit">Earth Days</span>
+       </div>
+      </div>
+      <div class="venus-data-box">
+        <div class="venus-data-title">Planet Type</div>
+        <div class="venus-data-value"><span class="venus-unit">Rocky</span></div>
+      </div>
+    </div>
+  `;
+
+  function updateVenusData() {
+    venusDistance += Math.random() * 10 - 5; // simulate minor movement
+    const kmDistance = venusDistance *MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('venus-distance').innerHTML = `
+      ${Math.floor(venusDistance).toLocaleString()} <span class="venus-unit">MI KM</span>
+    `;
+    document.getElementById('venus-light').innerHTML = `
+      ${lightTime} <span class="venus-unit">mins</span>
+    `;
+  }
+
+  updateVenusData();
+  setInterval(updateVenusData, 2000);
+}
+
+// Only run if venus.html
+if (window.location.pathname.includes("venus.html")) {
+  loadVenusRightNow();
+}
+// 
+</script>
+
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+        
+</footer>
+</body>
+</html>

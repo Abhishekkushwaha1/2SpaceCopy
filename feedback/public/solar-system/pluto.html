@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pluto | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+<!-- Pluto Hero Section -->
+<section id="pluto-section">
+        <div class="pluto-overlay">
+            <h1>Pluto</h1>
+            <h2>Dwarf Planet</h2>
+        </div>
+</section>
+
+
+<!-- Pluto Facts Section -->
+<section class="planet-facts">
+    <div class="container">
+        <h2 class="facts-heading">
+            <a href="pluto-facts.html" target="_self">
+               Interesting Facts About Pluto <span class="red-arrow">➜</span>
+            </a>
+        </h2>
+    </div>
+</section>
+
+<!-- Pluto Planetry Module -->
+<section id="pluto-right-now-section"></section>
+<!--  -->
+
+<!-- NASA Eyes 3D Live View -->
+<div class="pluto-container">
+        <button class="pluto-btn" onclick="togglePluto(this)">
+            Open Pluto in 3D 
+            <iframe id="pluto-iframe" allowfullscreen></iframe>
+        </button>
+    </div>
+<script>
+function togglePluto(btn) {
+    const iframe = btn.querySelector("iframe");
+// Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const plutoURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvcGx1dG8=";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(plutoURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+</script>
+
+<script>
+    function loadPlutoRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let plutoDistance = 3670000000; // average distance from Sun in miles
+
+  const plutoSection = document.getElementById('pluto-right-now-section');
+
+  plutoSection.innerHTML = `
+    <div class="pluto-heading">PLUTO RIGHT NOW</div>
+    <div class="pluto-separator"></div>
+    <div class="pluto-data-container">
+      <div class="pluto-data-box">
+        <div class="pluto-data-title">Distance from Sun</div>
+        <div class="pluto-data-value" id="pluto-distance">Loading...</div>
+      </div>
+      <div class="pluto-data-box">
+        <div class="pluto-data-title">One Way Light Time to the Sun</div>
+        <div class="pluto-data-value" id="pluto-light">Loading...</div>
+      </div>
+      <div class="pluto-data-box">
+        <div class="pluto-data-title">Length of Year</div>
+        <div class="pluto-data-value">90,530<span class="pluto-unit">Earth Days</span></div>
+      </div>
+      <div class="pluto-data-box">
+        <div class="pluto-data-title">Planet Type</div>
+        <div class="pluto-data-value"><span class="pluto-unit">Dwarf Planet</span></div>
+      </div>
+    </div>
+  `;
+
+  function updatePlutoData() {
+    plutoDistance += Math.random() * 80 - 40;
+    const kmDistance = plutoDistance * MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('pluto-distance').innerHTML = `
+      ${Math.floor(plutoDistance).toLocaleString()} <span class="pluto-unit">MI</span>
+    `;
+    document.getElementById('pluto-light').innerHTML = `
+      ${lightTime} <span class="pluto-unit">mins</span>
+    `;
+  }
+
+  updatePlutoData();
+  setInterval(updatePlutoData, 2000);
+}
+
+if (window.location.pathname.includes("pluto.html")) {
+  loadPlutoRightNow();
+}
+
+</script>
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+</body>
+</html>

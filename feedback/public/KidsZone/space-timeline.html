@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Space Explorer Timeline</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    body.space-timeline-body {
+      font-family: 'Comic Sans MS', sans-serif;
+      background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: auto;
+      padding-left: 30px;
+      border-left: 4px solid #fff;
+    }
+
+    .timeline-event {
+      position: relative;
+      margin-bottom: 30px;
+      padding-left: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .timeline-event::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      background: #ffc107;
+      border-radius: 50%;
+      border: 3px solid white;
+    }
+
+    .timeline-event:hover {
+      transform: scale(1.02);
+    }
+
+    .timeline-event h3 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #00d4ff;
+    }
+
+    .timeline-event .date {
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    .timeline-event .description {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.95em;
+      line-height: 1.5;
+      color: #aaffcc;
+    }
+
+    .timeline-event.active .description {
+      display: block;
+    }
+    .indian {
+      border-left: 6px solid #ffeb3b;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+}
+
+.indian:hover {
+  transform: scale(1.02);
+}
+
+.timeline-event.indian::before {
+  background-color: #ffeb3b;
+}
+
+  </style>
+</head>
+<body class="space-timeline-body">
+
+  <h1>Space Explorer Timeline</h1>
+  <div class="timeline" id="timeline">
+  </div>
+
+  <script>
+    const timelineData = [
+      {
+        title: "Sputnik 1 Launch",
+        date: "October 4, 1957",
+        description: "First artificial satellite sent into space by the Soviet Union.",
+      },
+      {
+        title: "Apollo 11 Moon Landing",
+        date: "July 20, 1969",
+        description: "Neil Armstrong became the first human to walk on the Moon.",
+      },
+      {
+        title: "Chandrayaan-1 🇮🇳",
+        date: "October 22, 2008",
+        description: "India's first lunar probe. Discovered water molecules on the Moon.",
+        indian: true
+      },
+      {
+        title: "Mangalyaan (Mars Orbiter Mission) 🇮🇳",
+        date: "November 5, 2013",
+        description: "India became the first Asian nation to reach Mars orbit. First attempt success!",
+        indian: true
+      },
+      {
+        title: "Chandrayaan-2 🇮🇳",
+        date: "July 22, 2019",
+        description: "Second lunar mission by ISRO. Orbiter still functional.",
+        indian: true
+      },
+      {
+        title: "James Webb Space Telescope",
+        date: "December 25, 2021",
+        description: "Most advanced space telescope launched to observe distant galaxies.",
+      },
+      {
+        title: "Chandrayaan-3 🇮🇳",
+        date: "July 14, 2023",
+        description: "India became the first nation to successfully land on the Moon's south pole!",
+        indian: true
+      },
+      {
+        title: "Gaganyaan Mission (Upcoming) 🇮🇳",
+        date: "Expected in 2025",
+        description: "India's first crewed space mission under development by ISRO.",
+        indian: true
+      }
+    ];
+
+    const timeline = document.getElementById("timeline");
+
+    timelineData.forEach(event => {
+      const el = document.createElement("div");
+      el.className = `timeline-event ${event.indian ? 'indian' : ''}`;
+      el.innerHTML = `
+        <h3>${event.title}</h3>
+        <div class="date">${event.date}</div>
+        <div class="description">${event.description}</div>
+      `;
+      el.addEventListener("click", () => {
+        el.classList.toggle("active");
+      });
+      timeline.appendChild(el);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project ECHO - Galactic Federation</title>
+  <style>
+    body {
+      background: black;
+      color: #00ffcc;
+      font-family: 'Courier New', monospace;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+    .terminal {
+      background: #111;
+      border: 2px solid #00ffcc;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00ffcc55;
+    }
+    .blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    .planet-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .planet-table td, .planet-table th {
+      border: 1px solid #00ffcc66;
+      padding: 8px;
+    }
+    .planet-table th {
+      background-color: #003333;
+    }
+    .section {
+      margin-top: 2rem;
+    }
+    .lock-screen {
+      background: black;
+      color: #00ffcc;
+      font-size: 1.2rem;
+      text-align: center;
+      padding: 2rem;
+    }
+    #accessSection { display: none; }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <h2>ACCESS LOCKED</h2>
+    <p>Clearance Level 6 Required:</p>
+    <input type="password" id="password" placeholder="Enter password" />
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <div id="accessSection" class="terminal">
+    <h2>ACCESS GRANTED: Galactic Federation Protocol</h2>
+    <p>> Clearance Level: 6(Cosmic Top Secret)</p>
+    <p>> Initializing Intergalactic Channel...</p>
+    <p>> Retrieving Classified Registry of Earth-like Planets...</p>
+
+    <div class="section">
+      <h3>Federation Registry of Monitored Planets</h3>
+      <table class="planet-table">
+        <tr>
+          <th>#</th>
+          <th>Planet Name</th>
+          <th>Type</th>
+          <th>Distance from Earth</th>
+          <th>Status</th>
+        </tr>
+        <tr><td>1</td><td>Zerenthia</td><td>Water World</td><td>421 LY</td><td>Stable</td></tr>
+        <tr><td>2</td><td>Voltruun-7</td><td>Machine Hive</td><td>1,002 LY</td><td>Quarantined</td></tr>
+        <tr><td>3</td><td>Aeryllon</td><td>Organic Core</td><td>680 LY</td><td>Peaceful</td></tr>
+        <tr><td>4</td><td>Trakshul IX</td><td>Ice Giant</td><td>793 LY</td><td>Cold War Zone</td></tr>
+        <tr><td>5</td><td>Neyritha</td><td>Binary Orbit</td><td>230 LY</td><td>In Transition</td></tr>
+        <tr><td>6</td><td>Quora-M</td><td>Mixed Form</td><td>1,408 LY</td><td>Awaiting Survey</td></tr>
+        <tr><td>7</td><td>Helix-12</td><td>Crystal Life</td><td>913 LY</td><td>Red-Level</td></tr>
+        <tr><td>8</td><td>Orrion Prime</td><td>Earth-like</td><td>115 LY</td><td>Allied</td></tr>
+        <tr><td>9</td><td>Xarnoth</td><td>Gas Giant</td><td>578 LY</td><td>Under Siege</td></tr>
+        <tr><td>10</td><td>Elarra</td><td>Lava World</td><td>690 LY</td><td>Unstable Core</td></tr>
+        <tr><td>11</td><td>Veltraxis</td><td>Oceanic</td><td>801 LY</td><td>Trade Hub</td></tr>
+        <tr><td>12</td><td>Jarneth</td><td>Rocky</td><td>389 LY</td><td>Allied</td></tr>
+        <tr><td>13</td><td>Draknor</td><td>Molten</td><td>945 LY</td><td>Hostile</td></tr>
+        <tr><td>14</td><td>Kryllos</td><td>Ice Crust</td><td>512 LY</td><td>Frozen</td></tr>
+        <tr><td>15</td><td>Seraphis</td><td>Bio-tech</td><td>758 LY</td><td>Experimental</td></tr>
+        <tr><td>16</td><td>Myrradon</td><td>Floral World</td><td>203 LY</td><td>Peaceful</td></tr>
+        <tr><td>17</td><td>Exion</td><td>Artificial</td><td>850 LY</td><td>Contested</td></tr>
+        <tr><td>18</td><td>Vorlax</td><td>Plasma Giant</td><td>1074 LY</td><td>Unknown</td></tr>
+        <tr><td>19</td><td>Syreth</td><td>Mirror Planet</td><td>616 LY</td><td>Unstable</td></tr>
+        <tr><td>20</td><td>Zenithar</td><td>Desertic</td><td>708 LY</td><td>Alliance Pending</td></tr>
+        <tr><td>21</td><td>Umbra</td><td>Dark Core</td><td>990 LY</td><td>Restricted</td></tr>
+        <tr><td>22</td><td>Karneth</td><td>Dual Star</td><td>431 LY</td><td>Rebuilding</td></tr>
+        <tr><td>23</td><td>Threxil</td><td>Storm World</td><td>378 LY</td><td>Stormlocked</td></tr>
+        <tr><td>24</td><td>Lunaris</td><td>Twin Moons</td><td>904 LY</td><td>Peaceful</td></tr>
+        <tr><td>25</td><td>Borealis-X</td><td>Aurora Based</td><td>587 LY</td><td>Secure</td></tr>
+        <tr><td>26</td><td>Carnaxis</td><td>Jungle Core</td><td>775 LY</td><td>Inhabited</td></tr>
+        <tr><td>27</td><td>Xerith</td><td>Reflective</td><td>880 LY</td><td>Neutral</td></tr>
+        <tr><td>28</td><td>Trionis</td><td>Wind-Dominated</td><td>320 LY</td><td>Windsurfed</td></tr>
+        <tr><td>29</td><td>Golaris</td><td>High Gravity</td><td>502 LY</td><td>Stabilized</td></tr>
+        <tr><td>30</td><td>Feyris</td><td>Bioluminescent</td><td>290 LY</td><td>Peaceful</td></tr>
+        <tr><td>31</td><td>Thalnor</td><td>Techno-Core</td><td>965 LY</td><td>Classified</td></tr>
+        <tr><td>32</td><td>Ylvarra</td><td>Living Surface</td><td>1040 LY</td><td>Protected</td></tr>
+        <tr><td>33</td><td>Earth</td><td>Human Inhabited</td><td>0 LY</td><td>33rd Member - Monitored</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h3>Encrypted Incoming Transmission</h3>
+      <p>> Source: Galactic Assembly Central Node</p>
+      <p>> Message: "Earth's timeline deviation detected. Intervention pending Galactic vote."</p>
+    </div>
+
+    <div class="section">
+      <h3>Threat Detection Module</h3>
+      <p>> Threat Level: 4C</p>
+      <p>> Entity: █████████</p>
+      <p>> Status: Interdimensional Breach Suspected</p>
+    </div>
+
+    <div class="section">
+      <h3>Federation Expansion Timeline</h3>
+      <p>> Year 1995: Earth accepted as 33rd member of the Galactic Federation.</p>
+    </div>
+
+    <div class="section">
+      <p class="blink">>> Session will auto-close in 30 seconds...</p>
+    </div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const now = new Date();
+      let h = now.getHours().toString().padStart(2, '0');
+      let m = now.getMinutes().toString().padStart(2, '0');
+      const currentPass = h + m;
+      const entered = document.getElementById("password").value.trim();
+      if (entered === currentPass) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("accessSection").style.display = "block";
+        setTimeout(() => {
+          alert("Session timed out. Auto-logout initiated.");
+          location.reload();
+        }, 30000);
+      } else {
+        document.getElementById("error").textContent = "Incorrect Code. Try again.";
+      }
+    }
+  </script>
+</body>
+</html>

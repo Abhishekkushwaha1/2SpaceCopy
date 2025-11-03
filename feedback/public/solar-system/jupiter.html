@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupiter | Celestiq</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Celestiq</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../missions.html">Missions</a></li>
+                    <li class="dropdown">
+                        <a href="../solar-system/solarsystem.html">Solar System</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mercury.html">Mercury</a></li>
+                            <li><a href="venus.html">Venus</a></li>
+                            <li><a href="earth.html">Earth</a></li>
+                            <li><a href="mars.html">Mars</a></li>
+                            <li><a href="jupiter.html">Jupiter</a></li>
+                            <li><a href="saturn.html">Saturn</a></li>
+                            <li><a href="uranus.html">Uranus</a></li>
+                            <li><a href="neptune.html">Neptune</a></li>
+                            <li><a href="pluto.html">Pluto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+                    <li><a href="../kids.html">Kids Zone</a></li>
+                </ul>
+            </nav>
+        </div>  
+    </header>
+
+    <!-- Jupiter Hero Section -->
+    <section id="jupiter-section">
+        <div class="jupiter-overlay">
+            <h1>Jupiter</h1>
+            <h2>The Gas Giant</h2>
+        </div>
+    </section>
+
+
+    <!-- Jupiter Facts Section -->
+    <section class="planet-facts">
+        <div class="container">
+            <h2 class="facts-heading">
+                <a href="jupiter-facts.html" target="_self">
+                    Interesting Facts About Jupiter <span class="red-arrow">➜</span>
+                </a>
+            </h2>
+        </div>
+</section>
+
+<!-- Jupiter Planetry Module -->
+<section id="jupiter-right-now-section"></section>
+<!--  -->
+  
+
+
+ <!-- NASA Eyes 3D Live View -->
+<div class="jupiter-container">
+        <button class="jupiter-btn" onclick="toggleJupiter(this)">
+            Open Jupiter in 3D 
+            <iframe id="jupiter-iframe" allowfullscreen></iframe>
+        </button>
+    </div>
+<script>
+    function toggleJupiter(btn) {
+    const iframe = btn.querySelector("iframe");
+    // Licensed NASA 3D Visualization Endpoint – Secured Access Wrapper
+    const jupiterURL = "aHR0cHM6Ly9leWVzLm5hc2EuZ292L2FwcHMvb3JyZXJ5LyMvanVwaXRlcg==";
+    if (!btn.classList.contains("active")) {
+        iframe.src = atob(jupiterURL);
+        btn.classList.add("active");
+    } else {
+        iframe.src = "";
+        btn.classList.remove("active");
+    }
+}
+ (function() {
+    const p = ['aHR0','cHM6','Ly9z','b2xh','cnN5','c3Rl','bS5u','YXNh','Lmdv','di9t','b2R1','bGUv','NzQv'];
+    const iframe = document.createElement('iframe');
+    iframe.src = atob(p.join(''));
+    iframe.width = "100%";
+    iframe.height = "300";
+    iframe.style.border = "none";
+    iframe.setAttribute('allowfullscreen', '');
+    document.getElementById('nasa-module-container').appendChild(iframe);
+  })();
+</script>
+
+<script>
+  function loadJupiterRightNow() {
+  const C = 299792.458; // km/s
+  const MI_TO_KM = 1.60934;
+  let jupiterDistance = 484000000; // starting distance in miles (approx avg distance from Sun)
+
+  const jupiterSection = document.getElementById('jupiter-right-now-section');
+
+  jupiterSection.innerHTML = `
+    <div class="jupiter-heading">JUPITER RIGHT NOW</div>
+    <div class="jupiter-separator"></div>
+    <div class="jupiter-data-container">
+      <div class="jupiter-data-box">
+        <div class="jupiter-data-title">Distance from Sun</div>
+        <div class="jupiter-data-value" id="jupiter-distance">Loading...</div>
+      </div>
+      <div class="jupiter-data-box">
+        <div class="jupiter-data-title">One Way Light Time to the Sun</div>
+        <div class="jupiter-data-value" id="jupiter-light">Loading...</div>
+      </div>
+      <div class="jupiter-data-box">
+        <div class="jupiter-data-title">Length of Year</div>
+        <div class="jupiter-data-value">4,333<span class="jupiter-unit">Earth Days</span></div>
+      </div>
+      <div class="jupiter-data-box">
+        <div class="jupiter-data-title">Planet Type</div>
+        <div class="jupiter-data-value"><span class="jupiter-unit">Gas Giant</span></div>
+      </div>
+    </div>
+  `;
+
+  function updateJupiterData() {
+    jupiterDistance += Math.random() * 500 - 250; // thoda variation zyada, kyunki Jupiter ka orbit bada hai
+    const kmDistance = jupiterDistance * MI_TO_KM;
+    const lightTime = (kmDistance / C / 60).toFixed(6);
+
+    document.getElementById('jupiter-distance').innerHTML = `
+      ${Math.floor(jupiterDistance).toLocaleString()} <span class="jupiter-unit">MI KM</span>
+    `;
+    document.getElementById('jupiter-light').innerHTML = `
+      ${lightTime} <span class="jupiter-unit">mins</span>
+    `;
+  }
+
+  updateJupiterData();
+  setInterval(updateJupiterData, 2000);
+}
+
+// Only run on jupiter.html
+if (window.location.pathname.includes("jupiter.html")) {
+  loadJupiterRightNow();
+}
+</script>
+
+<footer>
+    <div class="footer-content">
+        <p>© 2025 Celestiq | All Rights Reserved</p>
+        <div class="footer-contact">
+            <p>Contact: <a href="mailto:celestiq.space@gmail.com">celestiq.space@gmail.com</a></p>
+        </div>
+</footer>
+
+</body>
+</html>
